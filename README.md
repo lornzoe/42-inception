@@ -35,3 +35,33 @@ comparison between:
 ◦ Secrets vs Environment Variables
 ◦ Docker Network vs Host Network
 ◦ Docker Volumes vs Bind Mounts
+
+## anatomy of a generic(?) dockerfile(?)
+```dockerfile
+# FROM (normally from the service directly, but bc of subject restriction we have to start with debian penultimate)
+# debian bookworm is penultimate stable, atm (dec 13 2026) trixie/debian 13 is current stable
+FROM debian:bookworm
+
+# run commands
+# install packages, use --no-install-recommends to avoid optional 'recommended' pkgs that apt installs by default 
+RUN apt-get update && apt-get install -y --no-install-recommends \
+nginx  
+# and other services
+
+# copy custom configs and initialization scripts
+COPY conf/nginx.conf /etc/nginx/nginx.conf
+COPY tools/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+# use either ENTRYPOINT or CMD to start up the containers
+ENTRYPOINT ["nginx", "-g", "daemon off;"]
+```
+
+### Side-by-Side Behavior
+
+| Feature | `CMD` | `ENTRYPOINT` |
+| :--- | :--- | :--- |
+| **Role** | Default command or default flags | Fixed container executable |
+| **Effect of `docker run <img\> <args\>`** | **Overwrites** `CMD` entirely | **Appends** `<args>` to `ENTRYPOINT` |
+| **When both are used** | Acts as default arguments to `ENTRYPOINT` | Runs first, receiving `CMD` as its arguments |
+| **Overriding at runtime** | Easy (`docker run <img\> bash`) | Requires an explicit flag (`docker run --entrypoint bash <img\>`) |
