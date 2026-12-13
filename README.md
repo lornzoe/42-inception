@@ -4,7 +4,15 @@
 
 ---
 
-[guidelines]
+## relevant links for learning docker for the time being
+https://www.docker.com/101-tutorial/
+https://www.docker.com/trainings/
+https://courses.mooc.fi/org/uh-cs/courses/devops-with-docker
+
+> from arosado on slack:
+>>> I wrote a glossary with all the keywords in a book and wrote a couple of dockerfiles. I learn how to use the cli by reading the docs and once you learn how debugging a container works + for intance, setting a redundant infinite entrypoint and then accessing the container and testing for ad long as I want, ex: tail -f /dev/null is a game changer and u unlock docker skills without frustrating yourselve of having to build and stop and build and stop
+
+## guidelines
 
 A README.md file must be provided at the root of your Git repository. Its purpose is
 to allow anyone unfamiliar with the project (peers, staff, recruiters, etc.) to quickly
