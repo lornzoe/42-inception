@@ -73,3 +73,24 @@ ENTRYPOINT ["nginx", "-g", "daemon off;"]
 | **Effect of `docker run <img\> <args\>`** | **Overwrites** `CMD` entirely | **Appends** `<args>` to `ENTRYPOINT` |
 | **When both are used** | Acts as default arguments to `ENTRYPOINT` | Runs first, receiving `CMD` as its arguments |
 | **Overriding at runtime** | Easy (`docker run <img\> bash`) | Requires an explicit flag (`docker run --entrypoint bash <img\>`) |
+
+
+### nginx and tls
+
+what's tls?
+- transport layer security
+> The TLS protocol aims primarily to provide security, including privacy (confidentiality), integrity, and authenticity through the use of cryptography, such as the use of certificates, between two or more communicating computer applications. It runs in the presentation layer and is itself composed of two layers: the TLS record and the TLS handshake protocols.
+
+what is a ssl certificate?
+> An SSL certificate is a Digital certificate that can be used for authentication of a website, and it creates a secure connection between client and web server. When a certificate is installed it makes the website from HTTP to HTTPS.
+tldr its the security certificates that verify that this is the real site, because people can manipulate a url to head to a different site instead
+
+### how to make ssl certificate
+[How to Generate a Self-Signed Certificate Using OpenSSL?](https://www.ssldragon.com/how-to/openssl/create-self-signed-certificate-openssl/)
+[debian wiki/guide on making self-signed certs](https://wiki.debian.org/Self-Signed_Certificate)
+
+[How to Enable TLS 1.3 in Nginx](https://www.howtoforge.com/how-to-enable-tls-13-in-nginx/)
+needs directivces in server block:
+-   ssl_certificate /path/to/your/certificate.crt;
+-   ssl_certificate_key /path/to/your/private.key;
+-   ssl_protocols TLSv1.2 TLSv1.3;
